@@ -1,0 +1,1246 @@
+
+/* =========================
+   1. General Settings
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0c10;
+    --secondary: #1f2833;
+    --card: #1f2833;
+    --text: #c5c6c7;
+    --white: #ffffff;
+    --primary: #66fcf1;
+    --primary-dark: #45a29e;
+    --border: #2c3846;
+    --whatsapp: #25D366;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    padding: 50px 20px;
+}
+
+/* =========================
+   2. Header
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--secondary);
+    padding: 15px 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 10;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+header ul li a {
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+header ul li a:hover,
+header ul li a.active {
+    color: var(--primary);
+}
+
+header .input img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 2px solid var(--primary);
+    transition: 0.3s;
+}
+
+header .input img:hover {
+    transform: scale(1.1);
+}
+
+/* =========================
+   3. Buttons
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--primary);
+    color: var(--bg);
+    box-shadow: 0 0 15px rgba(102,252,241,0.5);
+    transform: translateY(-3px);
+}
+
+.small-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   4. Section Titles
+========================= */
+
+.section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    color: var(--white);
+    margin-bottom: 40px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: var(--primary);
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* =========================
+   5. Hero Section
+========================= */
+
+.hero-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 span {
+    color: var(--primary);
+    text-shadow: 0 0 15px rgba(102,252,241,0.3);
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 310px;
+    height: 410px;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 20px;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 30px rgba(102,252,241,0.25);
+    transition: 0.3s;
+}
+
+.hero-image img:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(102,252,241,0.5);
+}
+
+/* =========================
+   6. Cards & Projects
+========================= */
+
+.home-section {
+    max-width: 1100px;
+    margin: 0 auto 65px;
+}
+
+.cards-container,
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+}
+
+.card,
+.project-card {
+    background: var(--card);
+    padding: 30px 25px;
+    border-radius: 12px;
+    border-top: 4px solid var(--primary);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover,
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(102,252,241,0.2);
+}
+
+.card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.card h3,
+.project-card h3 {
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.card p,
+.project-card p {
+    font-size: 0.98rem;
+}
+
+.project-card p {
+    margin-bottom: 18px;
+}
+
+.tags {
+    margin: 15px 0 20px;
+}
+
+.tech-tag {
+    display: inline-block;
+    background: var(--bg);
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 5px 5px 5px 0;
+    border: 1px solid var(--primary-dark);
+}
+
+/* =========================
+   7. Team Section
+========================= */
+
+.team-card {
+    background: var(--card);
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    border-top: 4px solid var(--primary);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(102,252,241,0.25);
+}
+
+.team-img img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    margin: 0 auto 20px;
+    box-shadow: 0 0 15px rgba(102,252,241,0.2);
+}
+
+.img-ashraf {
+    object-position: center 15%;
+}
+
+.img-mohamed {
+    object-position: center 42%;
+}
+
+.img-ahmed {
+    object-position: center 35%;
+}
+
+.team-card h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.team-card .role {
+    display: block;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.team-card p {
+    font-size: 0.95rem;
+}
+
+.about-action {
+    text-align: center;
+    margin-top: 45px;
+}
+
+/* =========================
+   8. Login & Register
+========================= */
+
+.form-box {
+    background: var(--secondary);
+    padding: 35px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+    border-top: 4px solid var(--primary);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.form-box h2 {
+    color: var(--white);
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.form-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-box input,
+.form-box textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--primary-dark);
+    background: var(--bg);
+    color: var(--white);
+    font-size: 1rem;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-box input::placeholder,
+.form-box textarea::placeholder {
+    color: #88929b;
+}
+
+.form-box input:focus,
+.form-box textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 8px rgba(102,252,241,0.3);
+}
+
+.form-box textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-box .btn {
+    margin-top: 5px;
+    width: 100%;
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.95rem;
+}
+
+.form-link a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   9. Pricing Cards
+========================= */
+
+.pricing-card {
+    background: var(--card);
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-top: 4px solid var(--primary-dark);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.pricing-card.featured {
+    border-top-color: var(--primary);
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(102,252,241,0.2);
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+}
+
+.pricing-card h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.pricing-card .price {
+    color: var(--primary);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.pricing-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+/* =========================
+   10. Contact Section
+========================= */
+
+.contact-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1000px;
+    width: 100%;
+    margin: auto;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h3 {
+    color: var(--white);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+.contact-info strong {
+    color: var(--primary);
+}
+
+.direct-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 280px;
+}
+
+.contact-form {
+    flex: 1;
+    margin: 0;
+}
+
+/* =========================
+   11. Contact Buttons
+========================= */
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.phone-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 26px;
+    background: var(--bg);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.phone-btn:hover {
+    background: var(--primary);
+    color: var(--bg);
+    box-shadow: 0 0 15px rgba(102,252,241,0.4);
+    transform: translateY(-3px);
+}
+
+.phone-btn.whatsapp {
+    border-color: var(--whatsapp);
+    color: var(--whatsapp);
+}
+
+.phone-btn.whatsapp:hover {
+    background: var(--whatsapp);
+    color: var(--bg);
+    box-shadow: 0 0 15px rgba(37,211,102,0.4);
+}
+
+.contact-cta {
+    background: var(--secondary);
+    padding: 40px 25px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.contact-cta h3 {
+    color: var(--white);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.contact-cta p {
+    margin-bottom: 25px;
+}
+
+/* =========================
+   12. Footer
+========================= */
+
+footer {
+    background: var(--secondary);
+    text-align: center;
+    padding: 20px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+/* =========================
+   13. Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    header ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header ul li a {
+        font-size: 14px;
+    }
+
+    main {
+        padding: 35px 15px;
+    }
+
+    .hero-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    .hero-image img {
+        width: 250px;
+        height: 330px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .form-box {
+        padding: 28px 20px;
+    }
+
+    .contact-wrapper {
+        flex-direction: column;
+    }
+
+    .direct-links {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .pricing-card.featured {
+        transform: none;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 400px) {
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 290px;
+    }
+
+    header ul {
+        gap: 9px;
+    }
+
+    .btn,
+    .phone-btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+/* ================= General ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0b0c10;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ================= Header ================= */
+header {
+    width: 100%;
+    background: #1f2833;
+    padding: 20px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+header ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+}
+
+header ul li a {
+    color: #c5c6c7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+    text-transform: capitalize;
+}
+
+header ul li a:hover,
+header ul li a.active {
+    color: #66fcf1;
+}
+
+/* Header Image */
+.input img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #66fcf1;
+}
+
+/* ================= Main ================= */
+main {
+    width: 94%;
+    max-width: 1400px;
+    margin: 60px auto;
+}
+
+/* ================= Section Title ================= */
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    color: #66fcf1;
+    margin-bottom: 50px;
+    text-transform: capitalize;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: #45a29e;
+    margin: 15px auto 0;
+    border-radius: 10px;
+}
+
+/* ================= Team Container ================= */
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* ================= Team Card ================= */
+.team-card {
+    background: #1f2833;
+    padding: 25px 15px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #293744;
+    transition: 0.4s;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    min-width: 0;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: #66fcf1;
+    box-shadow: 0 12px 30px rgba(102, 252, 241, 0.15);
+}
+
+/* ================= Team Image ================= */
+.team-img {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #45a29e;
+}
+
+.team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.team-card:hover .team-img img {
+    transform: scale(1.1);
+}
+
+/* ================= Team Name ================= */
+.team-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+/* ================= Role ================= */
+.role {
+    display: inline-block;
+    color: #66fcf1;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* ================= Description ================= */
+.team-card p {
+    color: #c5c6c7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ================= Button ================= */
+.about-action {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #45a29e;
+    color: #0b0c10;
+    text-decoration: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #66fcf1;
+    transform: scale(1.05);
+}
+
+/* ================= Footer ================= */
+footer {
+    background: #1f2833;
+    text-align: center;
+    padding: 22px;
+    color: #c5c6c7;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1000px) {
+    .team-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column-reverse;
+        gap: 20px;
+    }
+
+    header ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header ul li a {
+        font-size: 13px;
+    }
+
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    main {
+        width: 92%;
+    }
+}
+
+/* ================= Team Section ================= */
+
+.team-section {
+    background: #11151b;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.team-card {
+    background: #1f2833;
+    padding: 25px 15px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #293744;
+    transition: 0.4s;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: #66fcf1;
+    box-shadow: 0 10px 25px rgba(102,252,241,0.15);
+}
+
+.team-img {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #45a29e;
+}
+
+.team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.team-card span {
+    color: #66fcf1;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.team-card p {
+    color: #c5c6c7;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .team-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+/* General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background: #0b0c10;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    background: #1f2833;
+    padding: 20px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+header ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+header ul li a {
+    color: #c5c6c7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-transform: capitalize;
+}
+
+header ul li a:hover {
+    color: #66fcf1;
+}
+
+.input img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #66fcf1;
+}
+
+/* Main */
+main {
+    width: 100%;
+}
+
+/* Page Title */
+.page-title {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.page-title h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.page-title h1 span {
+    color: #66fcf1;
+}
+
+.page-title p {
+    color: #c5c6c7;
+    font-size: 17px;
+}
+
+/* Member Section */
+.member {
+    min-height: 480px;
+    padding: 65px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    border-bottom: 1px solid #293744;
+    background: #11151b;
+}
+
+.member:nth-of-type(even) {
+    background: #0b0c10;
+}
+
+/* Reverse Layout */
+.member.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Member Text */
+.member-text {
+    flex: 1;
+}
+
+.number {
+    color: #45a29e;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.member-text h2 {
+    font-size: 38px;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.member-text h2 span {
+    color: #66fcf1;
+}
+
+.member-text p {
+    color: #c5c6c7;
+    font-size: 17px;
+    line-height: 2;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #45a29e;
+    color: #0b0c10;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #66fcf1;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(102,252,241,0.2);
+}
+
+/* Member Image */
+.member-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.member-image img {
+    width: 100%;
+    max-width: 400px;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 3px solid #45a29e;
+    box-shadow: 0 10px 35px rgba(102,252,241,0.12);
+    transition: 0.4s;
+}
+
+.member-image img:hover {
+    transform: scale(1.04);
+    border-color: #66fcf1;
+}
+
+/* Footer */
+footer {
+    background: #1f2833;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+footer h2 span {
+    color: #66fcf1;
+}
+
+footer p {
+    color: #c5c6c7;
+    font-size: 14px;
+}
+
+.copyright {
+    border-top: 1px solid #39434e;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+
+    header {
+        flex-direction: column-reverse;
+        gap: 20px;
+    }
+
+    header ul {
+        justify-content: center;
+    }
+
+    .member,
+    .member.reverse {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+        gap: 35px;
+    }
+
+    .member-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .member-text h2 {
+        font-size: 32px;
+    }
+
+    .member-image img {
+        height: 320px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    header ul {
+        gap: 12px;
+    }
+
+    header ul li a {
+        font-size: 12px;
+    }
+
+    .page-title h1 {
+        font-size: 32px;
+    }
+
+    .member-text h2 {
+        font-size: 27px;
+    }
+
+    .member-text p {
+        font-size: 14px;
+    }
+
+    .member-image img {
+        height: 260px;
+    }
+}
+
